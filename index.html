@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Dietex PWA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- PWA meta -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Dietex</h1>
+  </header>
+
+  <nav>
+    <button onclick="showTab('pacientes')">Pacientes</button>
+    <button onclick="showTab('alimentos')">Alimentos</button>
+    <button onclick="showTab('formulas')">Fórmulas</button>
+  </nav>
+
+  <main>
+    <!-- Pestaña Pacientes -->
+    <div id="pacientes" class="tab">
+      <h2>Pacientes</h2>
+      <p>Lista de pacientes aquí...</p>
+
+      <!-- Botones de sincronización con Drive -->
+      <div>
+        <button onclick="guardarDrive()">Guardar en Drive</button>
+        <button onclick="cargarDrive()">Cargar desde Drive</button>
+      </div>
+    </div>
+
+    <!-- Pestaña Alimentos -->
+    <div id="alimentos" class="tab" style="display:none;">
+      <h2>Alimentos</h2>
+      <p>Lista de alimentos aquí...</p>
+    </div>
+
+    <!-- Pestaña Fórmulas -->
+    <div id="formulas" class="tab" style="display:none;">
+      <h2>Fórmulas nutricionales</h2>
+      <p>Resultados de cálculos aquí...</p>
+      <button onclick="calcularEjemplo()">Probar cálculo</button>
+      <p id="resultado"></p>
+    </div>
+  </main>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+</body>
+</html>
