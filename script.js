@@ -1,91 +1,93 @@
-/******************************************
- * Datos iniciales y almacenamiento local
- ******************************************/
+/* ============================
+   Navegación entre pestañas
+   ============================ */
 
-// Datos iniciales de ejemplo
-let datosApp = {
-    pacientes: [
-        { nombre: "Juan", edad: 65, peso: 70 },
-        { nombre: "María", edad: 72, peso: 60 }
-    ],
-    alimentos: [
-        { nombre: "Pollo", proteinas: 20, carbohidratos: 0, lipidos: 2 },
-        { nombre: "Arroz", proteinas: 2, carbohidratos: 28, lipidos: 0.5 }
-    ],
-    formulas: [
-        { nombre: "Ejemplo", formula: "calorias = proteinas*4 + carbohidratos*4 + lipidos*9" }
-    ]
-};
+function showTab(tabId) {
+  // Ocultar todas las pestañas
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.style.display = "none";
+  });
 
-// Guardar datos en localStorage para uso offline
-function guardarLocal() {
-    localStorage.setItem("datosApp", JSON.stringify(datosApp));
+  // Quitar "active" de todos los botones
+  document.querySelectorAll(".bottom-bar button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  // Mostrar pestaña seleccionada
+  document.getElementById(tabId).style.display = "block";
+
+  // Activar botón correspondiente
+  document.getElementById("btn-" + tabId).classList.add("active");
 }
 
-// Cargar datos de localStorage
-function cargarLocal() {
-    let datos = localStorage.getItem("datosApp");
-    if(datos) {
-        datosApp = JSON.parse(datos);
-    }
+// Mostrar la pestaña por defecto al cargar
+document.addEventListener("DOMContentLoaded", () => {
+  showTab("pacientes");
+});
+
+
+/* ============================
+   Sincronización con Google Drive
+   (listo para completar más tarde)
+   ============================ */
+
+// Guardar los datos locales en Drive
+function guardarDrive() {
+  alert("Función de guardar en Drive aún no está activa.");
 }
 
-// Llamar al cargar la app
-cargarLocal();
-
-
-/******************************************
- * Funciones de pestañas
- ******************************************/
-
-// Función para cambiar de pestaña
-function showTab(tabName) {
-    const tabs = document.querySelectorAll('.tab');
-    tabs.forEach(tab => tab.style.display = 'none');
-    document.getElementById(tabName).style.display = 'block';
+// Cargar datos desde Drive
+function cargarDrive() {
+  alert("Función de cargar desde Drive aún no está activa.");
 }
 
-// Mostrar la primera pestaña al cargar
-showTab('pacientes');
 
-
-/******************************************
- * Funciones de ejemplo de cálculo
- ******************************************/
+/* ============================
+   Cálculo nutricional de prueba
+   ============================ */
 
 function calcularEjemplo() {
-    let proteinas = 20;
-    let carbohidratos = 50;
-    let lipidos = 10;
-    let calorias = (proteinas*4) + (carbohidratos*4) + (lipidos*9);
-    document.getElementById('resultado').innerText = "Ejemplo: " + calorias + " kcal";
+  let resultado = 50 * 2; // solo para demostrar que funciona
+  document.getElementById("resultado").innerText = 
+    "Cálculo de ejemplo: " + resultado;
 }
 
 
-/******************************************
- * Funciones de sincronización con Google Drive
- ******************************************/
+/* ============================
+   Base de datos inicial del TCA
+   (a rellenar cuando me digas)
+   ============================ */
 
-// Nota: para que funcionen necesitas registrar la app en Google Cloud y obtener Client ID
-// Estas funciones son plantillas listas para conectar con Drive API
+const TCA = [
+  // Ejemplo inicial
+  {
+    nombre: "Manzana",
+    kcal: 52,
+    proteinas: 0.3,
+    glucidos: 14,
+    lipidos: 0.2
+  }
+];
 
-function guardarDrive() {
-    // Convertir datos a JSON
-    const datosJSON = JSON.stringify(datosApp, null, 2);
-    
-    // Aquí iría la función para subir datosJSON a tu Google Drive
-    alert("Guardar en Drive aún no configurado.\nDatos listos para subir:\n" + datosJSON);
+// Mostrar alimentos TCA en su pestaña (pronto)
+function cargarTCA() {
+  let contenedor = document.getElementById("lista-tca");
+  if (!contenedor) return;
+
+  contenedor.innerHTML = "";
+
+  TCA.forEach(alimento => {
+    let item = document.createElement("div");
+    item.className = "tca-item";
+    item.innerHTML = `
+      <strong>${alimento.nombre}</strong><br>
+      ${alimento.kcal} kcal — 
+      P: ${alimento.proteinas}g — 
+      HC: ${alimento.glucidos}g — 
+      L: ${alimento.lipidos}g
+      <hr>
+    `;
+    contenedor.appendChild(item);
+  });
 }
 
-function cargarDrive() {
-    // Aquí iría la función para descargar el JSON desde Drive y actualizar datosApp
-    alert("Cargar desde Drive aún no configurado.\nEsta función actualizará los datos desde Drive.");
-}
-
-
-/******************************************
- * Guardar cambios automáticamente en localStorage
- ******************************************/
-
-// Cada vez que se cambien datos importantes, llama a guardarLocal()
-// Por ejemplo, después de agregar un paciente o alimento

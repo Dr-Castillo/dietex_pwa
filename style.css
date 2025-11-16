@@ -1,36 +1,94 @@
+/* ======= Fuente global ======= */
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: #fafafa;
+  padding: 0;
+  font-family: "Lora", serif;
+  background-color: #f5f5f5;
+  color: #222;
 }
 
+/* ======= Header ======= */
 header {
-  background: #0099ff;
-  color: white;
-  padding: 15px;
   text-align: center;
+  padding: 15px;
+  background: #ffffff;
+  font-size: 24px;
+  font-weight: 700;
+  border-bottom: 1px solid #ddd;
 }
 
-nav {
-  display: flex;
-  justify-content: space-around;
-  background: #e0e0e0;
-  padding: 10px 0;
-}
-
-nav button {
-  padding: 10px;
-  font-size: 16px;
-}
-
+/* ======= Contenedor principal ======= */
 main {
   padding: 20px;
+  padding-bottom: 120px; /* espacio para la barra inferior */
 }
 
+/* ======= Tabs ======= */
 .tab {
   display: none;
 }
 
 .tab.active {
   display: block;
+}
+
+/* ======= Barra inferior (2 cm exactos) ======= */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2cm;                  /* tu requisito */
+  background: #ffffff;
+  border-top: 1px solid #ccc;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 999;
+}
+
+/* ======= Botones de navegación ======= */
+.bottom-bar button {
+  flex: 1;
+  height: 100%;
+  border: none;
+  background: none;
+  font-family: "Lora", serif;
+  font-size: 15px;
+  color: #333;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.bottom-bar button:hover {
+  background-color: #eee;
+}
+
+.bottom-bar button.active {
+  background-color: #ddd;
+  font-weight: bold;
+}
+
+/* ======= Títulos ======= */
+h2 {
+  font-size: 22px;
+  margin-top: 0;
+}
+
+/* ======= Botones generales ======= */
+button {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+  background-color: #4c8bf5;
+  color: white;
+  font-family: "Lora", serif;
+  font-size: 14px;
+  cursor: pointer;
+  margin: 5px 0;
+}
+
+button:hover {
+  background-color: #3b6fd1;
 }

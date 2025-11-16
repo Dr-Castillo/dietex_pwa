@@ -1,9 +1,13 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <title>Dietex PWA</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Fuente Lora -->
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&display=swap" rel="stylesheet">
 
   <!-- PWA meta -->
   <link rel="manifest" href="manifest.json">
@@ -13,25 +17,20 @@
   <!-- CSS -->
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
   <header>
     <h1>Dietex</h1>
   </header>
-
-  <nav>
-    <button onclick="showTab('pacientes')">Pacientes</button>
-    <button onclick="showTab('alimentos')">Alimentos</button>
-    <button onclick="showTab('formulas')">Fórmulas</button>
-  </nav>
 
   <main>
     <!-- Pestaña Pacientes -->
     <div id="pacientes" class="tab">
       <h2>Pacientes</h2>
-      <p>Lista de pacientes aquí...</p>
+      <p>Aquí aparecerá la lista de tus pacientes.</p>
 
-      <!-- Botones de sincronización con Drive -->
-      <div>
+      <div style="margin-top:20px;">
         <button onclick="guardarDrive()">Guardar en Drive</button>
         <button onclick="cargarDrive()">Cargar desde Drive</button>
       </div>
@@ -40,19 +39,36 @@
     <!-- Pestaña Alimentos -->
     <div id="alimentos" class="tab" style="display:none;">
       <h2>Alimentos</h2>
-      <p>Lista de alimentos aquí...</p>
+      <p>Lista de alimentos personalizados.</p>
     </div>
 
     <!-- Pestaña Fórmulas -->
     <div id="formulas" class="tab" style="display:none;">
       <h2>Fórmulas nutricionales</h2>
-      <p>Resultados de cálculos aquí...</p>
       <button onclick="calcularEjemplo()">Probar cálculo</button>
       <p id="resultado"></p>
     </div>
+
+    <!-- Pestaña TCA -->
+    <div id="tca" class="tab" style="display:none;">
+      <h2>Tabla de Composición de Alimentos</h2>
+      <p>Datos basados en la TCA.</p>
+
+      <div id="lista-tca" style="margin-top:20px;"></div>
+    </div>
+
   </main>
+
+  <!-- Barra inferior -->
+  <nav class="bottom-bar">
+    <button id="btn-pacientes" onclick="showTab('pacientes')">Pacientes</button>
+    <button id="btn-alimentos" onclick="showTab('alimentos')">Alimentos</button>
+    <button id="btn-formulas" onclick="showTab('formulas')">Fórmulas</button>
+    <button id="btn-tca" onclick="showTab('tca')">TCA</button>
+  </nav>
 
   <!-- JS -->
   <script src="script.js"></script>
 </body>
+
 </html>
